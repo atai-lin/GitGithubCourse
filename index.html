@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git 與 GitHub 從零開始｜跟著做實作簡報</title>
+<meta name="description" content="從零到第一個 Pull Request：Git 與 GitHub 新手實作簡報，指令可一鍵複製貼上。">
+<style id="css">
+:root{--bg:#fbf7f1;--paper:#fffdf9;--ink:#2b2420;--mute:#6f6259;--acc:#d9480f;--acc2:#fff0e4;--line:#e8dccf;--ok:#23724a;--code:#2a2320;--codeink:#f7efe6;--fh:46px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#e9dfd3;color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+body.hidebar{--fh:0px}
+.stage{position:absolute;left:50%;top:calc((100% - var(--fh))/2);transform:translate(-50%,-50%);width:min(100vw,calc((100vh - var(--fh))*16/9));aspect-ratio:16/9;background:var(--bg);box-shadow:0 .5rem 2rem #0002;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;container-type:size;background:var(--bg)}
+.slide.active{display:block}
+.in{--u:1cqw;height:100%;padding:calc(var(--u)*2.9) calc(var(--u)*4.5) calc(var(--u)*3);display:flex;flex-direction:column;gap:calc(var(--u)*1.3);position:relative;overflow:hidden}
+.hd{flex:none}
+.kick{font-size:calc(var(--u)*1.55);font-weight:700;color:var(--acc);letter-spacing:.06em}
+h2{margin:calc(var(--u)*.2) 0 0;font-size:calc(var(--u)*3.5);line-height:1.2;font-weight:800}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.3)}
+.pg{position:absolute;right:calc(var(--u)*2);bottom:calc(var(--u)*1.1);font-size:calc(var(--u)*1.3);color:var(--mute)}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.ic{background:var(--acc2);color:#a73705;border-radius:.3em;padding:.05em .35em;font-size:.92em;cursor:copy}
+ul.bl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.3)}
+ul.bl li{font-size:calc(var(--u)*2.6);line-height:1.4;padding-left:calc(var(--u)*2.4);position:relative}
+ul.bl li::before{content:"";position:absolute;left:0;top:.62em;width:calc(var(--u)*1);height:calc(var(--u)*1);border-radius:50%;background:var(--acc)}
+.note{font-size:calc(var(--u)*2.1);line-height:1.45;background:var(--acc2);border-left:calc(var(--u)*.5) solid var(--acc);border-radius:0 calc(var(--u)*.8) calc(var(--u)*.8) 0;padding:calc(var(--u)*1) calc(var(--u)*1.6)}
+.note.warn{background:#fdeaea;border-color:#c62828}
+table{border-collapse:collapse;width:100%;font-size:calc(var(--u)*2)}
+th,td{border:1px solid var(--line);padding:calc(var(--u)*.7) calc(var(--u)*1.2);text-align:left;vertical-align:top;line-height:1.4}
+th{background:var(--acc2);color:#8a3004}
+td{background:var(--paper)}
+.tight table{font-size:calc(var(--u)*1.7)}.tight th,.tight td{padding:calc(var(--u)*.4) calc(var(--u)*1)}
+.panels{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:calc(var(--u)*1.6)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.6) calc(var(--u)*2);box-shadow:0 calc(var(--u)*.3) calc(var(--u)*1) #0001}
+.panel h3{margin:0 0 calc(var(--u)*1);font-size:calc(var(--u)*2.4);color:var(--acc)}
+.panel a{color:#a73705;font-weight:700}.panel ul{margin:0;padding-left:1.2em;font-size:calc(var(--u)*2.1);line-height:1.5}
+.steps{display:flex;flex-direction:column;gap:calc(var(--u)*1.1)}
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:calc(var(--u)*2);align-items:start}
+.step{display:grid;grid-template-columns:calc(var(--u)*3.1) 1fr 1fr;gap:calc(var(--u)*1.1);align-items:center}
+.step.nocmd{grid-template-columns:calc(var(--u)*3) 1fr}
+.split .step{grid-template-columns:calc(var(--u)*3) 1fr}
+.split .step .cmds1{grid-column:2}
+.sn{width:calc(var(--u)*3.1);height:calc(var(--u)*3.1);border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:calc(var(--u)*1.8);font-weight:700}
+.st{font-size:calc(var(--u)*2.35);line-height:1.4}
+.ok{font-size:calc(var(--u)*1.95);color:var(--ok);margin-top:calc(var(--u)*.2)}
+.cmds1{display:flex;flex-direction:column;gap:calc(var(--u)*.4)}
+.cmd{display:flex;align-items:center;gap:calc(var(--u)*.8);background:var(--code);color:var(--codeink);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*.55) calc(var(--u)*.6) calc(var(--u)*.55) calc(var(--u)*1.2);font-size:calc(var(--u)*2.1);cursor:copy}
+.cmd code{flex:1;min-width:0;white-space:pre-wrap;word-break:break-all}
+.cp{flex:none;font:700 calc(var(--u)*1.6)/1 inherit;font-family:inherit;background:#ff8a4c;color:#2a1608;border:0;border-radius:calc(var(--u)*.5);padding:calc(var(--u)*.6) calc(var(--u)*1.1);cursor:pointer}
+.cp:hover{background:#ffa070}
+.cp.done{background:#7bd88f}
+.cmds{display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
+.bh{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*1.5);color:var(--mute);margin-bottom:calc(var(--u)*.3)}
+.blk{background:var(--code);color:var(--codeink);border-radius:calc(var(--u)*1);padding:calc(var(--u)*.9) calc(var(--u)*1.2)}
+.blk .bh{color:#d9c9b9}
+.blk pre{margin:0;font-size:calc(var(--u)*2.1);line-height:1.5;white-space:pre-wrap;word-break:break-all}
+.blk code{font-family:inherit}
+.flow{background:var(--code);color:var(--codeink);border-radius:calc(var(--u)*1);padding:calc(var(--u)*1.6) calc(var(--u)*2);font-size:calc(var(--u)*2.1);line-height:1.8;white-space:pre-wrap}
+.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.chk li{display:flex;gap:calc(var(--u)*1.2);align-items:center;font-size:calc(var(--u)*2.4);line-height:1.4;cursor:pointer}
+.box{flex:none;width:calc(var(--u)*2.8);height:calc(var(--u)*2.8);border:calc(var(--u)*.25) solid var(--acc);border-radius:calc(var(--u)*.6);background:#fff;display:grid;place-items:center;color:#fff;font-size:calc(var(--u)*2)}
+.chk li.on .box{background:var(--ok);border-color:var(--ok)}
+.chk li.on .box::after{content:"✓"}
+.cover .in{justify-content:center;gap:calc(var(--u)*2)}
+.cover h1{margin:0;font-size:calc(var(--u)*7.2);line-height:1.15;font-weight:900}
+.cover h1 span{color:var(--acc)}
+.cover .sub{font-size:calc(var(--u)*2.8);color:var(--mute)}
+.cover .tag{display:inline-block;align-self:flex-start;background:var(--acc);color:#fff;font-size:calc(var(--u)*2);font-weight:700;border-radius:calc(var(--u)*2);padding:calc(var(--u)*.5) calc(var(--u)*1.8)}
+.who{display:grid;grid-template-columns:.8fr 1.4fr;gap:calc(var(--u)*3);align-items:center;flex:1}
+.who .nm{font-size:calc(var(--u)*8.5);font-weight:900;color:var(--acc);line-height:1}
+.who .ti{font-size:calc(var(--u)*2.6);margin-top:calc(var(--u)*1.2);line-height:1.4}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.4)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.4) calc(var(--u)*1.8)}
+.card h3{margin:0 0 calc(var(--u)*.6);font-size:calc(var(--u)*2.1);color:var(--acc)}
+.card p{margin:0;font-size:calc(var(--u)*1.8);line-height:1.5}
+.btn{font:inherit;font-weight:700;font-size:calc(var(--u)*2);background:var(--acc);color:#fff;border:0;border-radius:calc(var(--u)*.8);padding:calc(var(--u)*.8) calc(var(--u)*1.8);cursor:pointer;align-self:flex-start}
+.bar{position:fixed;left:0;right:0;bottom:0;height:var(--fh);display:flex;align-items:center;justify-content:center;gap:.5rem;background:#2a2320;color:#fff;padding:0 .75rem;z-index:5;flex-wrap:wrap}
+body.hidebar .bar,body.hidebar .progress{display:none}
+.bar button{font:inherit;font-size:.85rem;background:#4a3f39;color:#fff;border:0;border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}
+.bar button:hover:not(:disabled){background:var(--acc)}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar .ct{min-width:5.5rem;text-align:center;font-size:.9rem}
+.bar .hint{font-size:.8rem;color:#d9c9b9;margin-left:.5rem}
+.progress{position:fixed;left:0;bottom:var(--fh);height:3px;background:var(--acc);z-index:6;transition:width .2s}
+dialog{border:0;border-radius:1rem;padding:1.4rem 1.6rem;max-width:min(92vw,40rem);width:100%;background:var(--paper);color:var(--ink);box-shadow:0 1rem 3rem #0005}
+dialog::backdrop{background:#0006}
+dialog h3{margin:0 0 .8rem;color:var(--acc)}
+dialog label{display:block;margin:.6rem 0;font-size:.95rem}
+dialog input[type=text],dialog input[type=search]{width:100%;font:inherit;padding:.5rem .7rem;border:1px solid var(--line);border-radius:.5rem;margin-top:.25rem;background:#fff;color:inherit}
+dialog .row{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}
+dialog button{font:inherit;padding:.45rem 1rem;border:0;border-radius:.5rem;background:var(--acc);color:#fff;cursor:pointer}
+dialog button.g{background:#e8dccf;color:var(--ink)}
+dialog table{font-size:.9rem}
+#tocList{list-style:none;margin:.6rem 0 0;padding:0;max-height:55vh;overflow:auto}
+#tocList li{padding:.45rem .6rem;border-radius:.4rem;cursor:pointer;font-size:.95rem}
+#tocList li:hover,#tocList li.sel{background:var(--acc2)}
+#tocList small{color:var(--mute);margin-right:.5rem}
+.toast{position:fixed;left:50%;bottom:calc(var(--fh) + 1rem);transform:translateX(-50%);background:#2a2320;color:#fff;border-radius:.6rem;padding:.55rem 1rem;font-size:.95rem;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+body.hidebar .toast{bottom:1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){
+ .stage{width:100vw;height:calc(100vh - var(--fh));aspect-ratio:auto;top:0;transform:translateX(-50%)}
+ .slide{container-type:inline-size}
+ .in{--u:1.9cqw;overflow-y:auto;overflow-x:hidden;height:100%}
+ .split,.who,.cards{grid-template-columns:1fr}
+ .panels{grid-auto-flow:row}
+ .step{grid-template-columns:calc(var(--u)*3) 1fr}
+ .step .cmds1{grid-column:2}
+ table{display:block;overflow-x:auto}
+ .cover h1{font-size:calc(var(--u)*5)}
+ .bar .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ @page{size:13.333in 7.5in;margin:0}
+ html,body{height:auto;background:#fff}
+ .bar,.toast,dialog,.progress,.cp{display:none!important}
+ .stage{position:static;transform:none;width:auto;aspect-ratio:auto;box-shadow:none;overflow:visible}
+ .slide{display:block!important;position:relative;width:13.333in;height:7.5in;break-after:page;page-break-after:always;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .slide:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-live="polite"></main>
+<div class="progress" id="progress"></div>
+<nav class="bar" id="bar" aria-label="簡報操作">
+  <button id="bPrev" type="button">◀ 上一頁</button>
+  <span class="ct" id="bCt">1 / 1</span>
+  <button id="bNext" type="button">下一頁 ▶</button>
+  <button id="bToc" type="button">目錄 (O)</button>
+  <button id="bProf" type="button">我的資料</button>
+  <button id="bSpk" type="button">講者 (S)</button>
+  <button id="bFs" type="button">全螢幕 (F)</button>
+  <button id="bPrint" type="button">PDF (P)</button>
+  <button id="bHelp" type="button">說明 (?)</button>
+  <span class="hint">點指令即可複製</span>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="dToc" aria-label="搜尋目錄">
+  <h3>搜尋目錄</h3>
+  <input type="search" id="tocQ" placeholder="輸入關鍵字，例如 commit、衝突、push">
+  <ul id="tocList"></ul>
+  <div class="row"><button class="g" type="button" data-close>關閉</button></div>
+</dialog>
+
+<dialog id="dProf" aria-label="我的資料">
+  <h3>我的資料（自動帶入指令）</h3>
+  <p style="margin:.2rem 0 .6rem;font-size:.9rem">填一次，之後簡報裡含 <code>你的名字</code>、<code>你的帳號</code> 的指令都會自動換成你的資料。只存在這個瀏覽器。</p>
+  <label>Git 署名（你的名字）<input type="text" id="pName" autocomplete="off"></label>
+  <label>GitHub 註冊的 email<input type="text" id="pEmail" autocomplete="off"></label>
+  <label>GitHub 帳號<input type="text" id="pAcc" autocomplete="off"></label>
+  <div class="row"><button class="g" type="button" id="pClear">清除</button><button type="button" data-close>完成</button></div>
+</dialog>
+
+<dialog id="dHelp" aria-label="操作說明">
+  <h3>操作說明</h3>
+  <table>
+    <tr><th>操作</th><th>按鍵</th></tr>
+    <tr><td>上一頁／下一頁</td><td>← →、Page Up／Page Down、空白鍵／Shift＋空白鍵</td></tr>
+    <tr><td>首頁／末頁</td><td>Home／End</td></tr>
+    <tr><td>搜尋目錄</td><td>O</td></tr>
+    <tr><td>全螢幕</td><td>F</td></tr>
+    <tr><td>講者視窗</td><td>S（請用延伸顯示，講者視窗留在自己螢幕，簡報移到投影後按 F）</td></tr>
+    <tr><td>顯示／隱藏底部導覽列</td><td>B（預設隱藏）</td></tr>
+    <tr><td>匯出 PDF</td><td>P</td></tr>
+    <tr><td>複製指令</td><td>點指令列或「複製」按鈕；多行區塊可「全部複製」</td></tr>
+  </table>
+  <div class="row"><button type="button" data-close>關閉</button></div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var fmt=function(s){return esc(s).replace(/`([^`]+)`/g,'<code class="ic" title="點一下複製">$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https:[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')};
+var slides=[];
+function wrap(id,k,t,body,cls){slides.push({id:id,k:k,t:t,cls:cls||'',html:'<div class="in"><div class="hd"><div class="kick">'+esc(k)+'</div><h2>'+fmt(t)+'</h2></div><div class="body">'+body+'</div></div>'})}
+function note(n,w){return n?'<div class="note'+(w?' warn':'')+'">'+fmt(n)+'</div>':''}
+function ul(items){return '<ul class="bl">'+items.map(function(i){return '<li>'+fmt(i)+'</li>'}).join('')+'</ul>'}
+function cmd(raw){return '<div class="cmd"><code data-raw="'+esc(raw)+'"></code><button class="cp" type="button" aria-label="複製這行指令">複製</button></div>'}
+function cmdBlock(lines,all,name){return '<div class="cmds">'+(all?'<div class="bh"><span>'+esc(name||'終端機')+'</span><button class="cp cpall" type="button">全部複製</button></div>':'')+lines.map(cmd).join('')+'</div>'}
+function blk(name,content){return '<div class="blk"><div class="bh"><span>'+esc(name)+'</span><button class="cp cpblk" type="button">複製全部</button></div><pre><code data-raw="'+esc(content)+'"></code></pre></div>'}
+function K(id,k,t,items,n,w){wrap(id,k,t,ul(items)+note(n,w))}
+function P(id,k,t,cols,n){wrap(id,k,t,'<div class="panels">'+cols.map(function(c){return '<div class="panel"><h3>'+fmt(c[0])+'</h3><ul>'+c[1].map(function(i){return '<li>'+fmt(i)+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>'+note(n))}
+function T(id,k,t,head,rows,n,w){wrap(id,k,t,'<table><tr>'+head.map(function(h){return '<th>'+fmt(h)+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+fmt(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+note(n,w))}
+function S(id,k,t,steps,o){o=o||{};var h='<div class="steps">'+steps.map(function(s,i){var c=s[1]?(Array.isArray(s[1])?s[1]:[s[1]]):null;return '<div class="step'+(c?'':' nocmd')+'"><div class="sn">'+(i+1)+'</div><div><div class="st">'+fmt(s[0])+'</div>'+(s[2]?'<div class="ok">✅ '+fmt(s[2])+'</div>':'')+'</div>'+(c?'<div class="cmds1">'+c.map(cmd).join('')+'</div>':'')+'</div>'}).join('')+'</div>';
+ if(o.aside)h='<div class="split">'+h+'<div>'+blk(o.aside[0],o.aside[1])+'</div></div>';
+ wrap(id,k,t,h+note(o.note,o.warn))}
+function C(id,k,t,lines,o){o=o||{};var h=cmdBlock(lines,o.all,o.name);if(o.items)h='<div class="split"><div>'+h+'</div>'+ul(o.items)+'</div>';wrap(id,k,t,h+(o.btn?'<button class="btn" type="button" id="btnProf2">填寫我的資料</button>':'')+note(o.note,o.warn))}
+function B(id,k,t,name,content,o){o=o||{};var h=blk(name,content);if(o.items)h='<div class="split"><div>'+h+'</div>'+ul(o.items)+'</div>';wrap(id,k,t,h+note(o.note,o.warn))}
+function F(id,k,t,text,n){wrap(id,k,t,'<div class="flow">'+esc(text)+'</div>'+note(n))}
+function X(id,k,t,items,n){wrap(id,k,t,'<ul class="chk">'+items.map(function(i){return '<li tabindex="0" role="checkbox" aria-checked="false"><span class="box"></span><span>'+fmt(i)+'</span></li>'}).join('')+'</ul>'+note(n))}
+
+var K0='開場',K1='第 1 站｜終端機生存技能',K2='第 2 站｜環境確認',K3='第 3 站｜建 repo 並下載',K4='第 4 站｜第一次推上 GitHub',K5='第 5 站｜日常循環',K6='第 6 站｜改用指令，並從本機開始',K7='第 7 站｜.gitignore 與復原',K8='第 8 站｜分支、合併與衝突',K9='第 9 站｜Pull Request',K10='第 10 站｜雙人協作（加碼）',KE='收尾與附錄';
+var PASS='✔ 過關檢查';
+
+/* ===== 開場 ===== */
+slides.push({id:'cover',k:K0,t:'Git 與 GitHub 從零開始',cls:'cover',html:'<div class="in"><span class="tag">七小時實作工作坊</span><h1>Git 與 GitHub<br><span>從零開始</span></h1><div class="sub">從零到第一個 Pull Request｜用 VS Code 與 GitHub 學會版本控制<br>講者：ATai</div></div>'});
+slides.push({id:'speaker',k:K0,t:'講者介紹',html:'<div class="in"><div class="hd"><div class="kick">'+K0+'</div><h2>講者介紹</h2></div><div class="who"><div><div class="nm">ATai</div><div class="ti">微軟最有價值專家<br>Microsoft MVP</div></div><div class="cards"><div class="card"><h3>社群參與</h3><p>Google Developer Group Taichung Organizer；Study4、台中前端社群核心成員</p></div><div class="card"><h3>研討會講者</h3><p>.NET Conf、Google Cloud Summit、Hello World Dev Conference 等各大技術研討會</p></div><div class="card"><h3>技術著作</h3><p>《ASP.NET Core 6 實戰守則》</p></div><div class="card"><h3>企業服務</h3><p>為多家公司擔任內訓講師與企業顧問</p></div></div></div></div>'});
+K('why',K0,'你是不是也這樣？',['`期末報告_最終版.docx`','`期末報告_最終版_真的最終版.docx`','`期末報告_最終版_真的最終版_v3.docx`'],'版本控制就是為了終結這一串檔名');
+K('pain',K0,'沒有版本控制的四個痛',['不知道哪份最新','不知道誰改了什麼','改壞了回不去','兩人同時改要手動合']);
+K('goal',K0,'今天的學習目標',['作品放上 GitHub','會存版本、會救回來','會開分支、解衝突','完成一個 Pull Request']);
+T('route',K0,'今天的路線',['站別','你會做到'],[['第 1 站｜終端機生存技能','用打字操作資料夾'],['第 2 站｜環境確認','Git、VS Code、GitHub 都準備好'],['第 3 站｜建 repo 並下載','GitHub 與電腦各有一份'],['第 4 站｜第一次推上 GitHub','修改、commit、push'],['第 5 站｜日常循環','網頁修改、pull、看歷史'],['第 6 站｜改用指令','指令操作、`git init`'],['第 7 站｜.gitignore 與復原','忽略檔案、三種後悔藥'],['第 8 站｜分支、合併與衝突','開分支、合併、解衝突'],['第 9 站｜Pull Request','開 PR、review、合併'],['第 10 站｜雙人協作（加碼）','互相發 PR']]);
+slides[slides.length-1].cls='tight';
+T('terms',K0,'先記住三個名詞',['名詞','一句話'],[['repo（儲存庫）','被 Git 管理的資料夾＋歷史'],['commit','存一個版本，附一句說明'],['push／pull','送上 GitHub／拿回來']]);
+slides.push({id:'howto',k:K0,t:'怎麼跟著投影片做',html:'<div class="in"><div class="hd"><div class="kick">'+K0+'</div><h2>怎麼跟著投影片做</h2></div><div class="body">'+ul(['**黑底指令**：點一下就複製，貼到終端機按 Enter','`你的名字`、`你的帳號` 要換成自己的資料','✅ 是你應該看到的結果，不一樣就舉手','每站最後有「過關檢查」，全部打勾再往下'])+'<button class="btn" type="button" id="btnProf">填寫我的資料，指令自動帶入</button></div></div>'});
+
+/* ===== 第 1 站 ===== */
+K('t1-intro',K1,'終端機：用打字操作電腦',['和用滑鼠點資料夾是同一件事','終端機永遠「站在」某個資料夾','指令都對這個資料夾生效'],'資料夾名稱：英文＋ `-`，不要空白與中文');
+P('t1-open',K1,'打開終端機',[['Windows',['開始選單','搜尋「Git Bash」→ 開啟']],['macOS',['⌘＋空白鍵','輸入「終端機」或 Terminal → Enter']],['VS Code',['選單「終端機 → 新增終端機」','今天主要用這個']]],'Windows 一律用 Git Bash，macOS 用終端機，兩邊指令相同');
+T('t1-cmds',K1,'五個必學指令',['指令','用途'],[['`pwd`','我現在在哪個資料夾'],['`ls`','這裡有什麼（`ls -a` 含隱藏檔）'],['`cd 資料夾名稱`','進入資料夾（`cd ..` 回上一層、`cd ~` 回家）'],['`mkdir 名稱`','建立資料夾'],['`clear`','清空畫面']],'點表格裡的指令也能複製');
+S('t1-a',K1,'實作：建立課程資料夾（1/2）',[['看目前位置','pwd','顯示家目錄，例如 /Users/amy 或 /c/Users/amy'],['列出檔案','ls','看到 Desktop、Documents 等資料夾'],['建立課程資料夾','mkdir git-course'],['再列一次','ls','清單裡多了 git-course']]);
+S('t1-b',K1,'實作：建立課程資料夾（2/2）',[['打 `cd git` 後按 **Tab**，自動補完再 Enter','cd git-course','自動補成 cd git-course/'],['確認位置','pwd','路徑結尾是 /git-course'],['回上一層，再確認','cd ..','回到家目錄'],['按 **↑** 兩次叫回 `cd git-course/`，Enter；最後清空畫面','clear']]);
+T('t1-escape',K1,'卡住時怎麼逃',['畫面','怎麼離開'],[['指令一直跑不停','Ctrl＋C'],['最下面出現 `:` 或 `(END)`','按 `q`'],['左邊一排 `~`，打字沒反應（vim）','按 Esc → 輸入 `:q!` → Enter']]);
+X('t1-pass',K1,PASS,['能自己打開終端機','`pwd` 顯示的路徑結尾是 `/git-course`']);
+
+/* ===== 第 2 站 ===== */
+P('t2-pre',K2,'安裝與註冊：先完成這三項',[['1. 安裝 Git',['[下載 Git](https://git-scm.com/downloads)','Windows：編輯器選 VS Code；初始分支填 `main`','macOS：終端機輸入 `git --version`，跳出提示按「安裝」']],['2. 安裝 VS Code',['[下載 VS Code](https://code.visualstudio.com/download)','Windows：勾選「加入 PATH」','macOS：拖進「應用程式」']],['3. 註冊 GitHub',['[註冊帳號](https://github.com/signup)','帳號名稱用英文','完成 email 驗證，記下帳號密碼']]],'');
+S('t2-a',K2,'確認清單（1/3）：Git 與 VS Code',[['終端機檢查 Git','git --version','顯示 git version 2.x.x'],['打開 VS Code，看左側活動列',null,'看得到「原始檔控制」圖示（分岔線條）'],['（macOS）⌘＋Shift＋P 輸入 `shell command`，選 Install \'code\' command in PATH',null,'右下角顯示安裝成功'],['（Windows）Ctrl＋Shift＋P 輸入 `Terminal: Select Default Profile`，選 Git Bash',null,'']]);
+S('t2-b',K2,'確認清單（2/3）：VS Code 終端機',[['選單「終端機 → 新增終端機」',null,'下方出現終端機，提示字元結尾是 $ 或 %'],['在 VS Code 終端機輸入','code --version','顯示 VS Code 版本號'],['瀏覽器登入 github.com',null,'右上角看得到自己的頭像']],{note:'`code --version` 失敗（Windows）：重開 VS Code；還不行就重裝並勾選「加入 PATH」'});
+C('t2-c',K2,'確認清單（3/3）：告訴 Git 你是誰',['git config --global user.name "{{名字}}"','git config --global user.email "{{email}}"','git config --global init.defaultBranch main','git config --global core.editor "code --wait"','git config --global --list'],{all:true,btn:true,note:'前四行沒有輸出就是成功；email 要和 GitHub 一致。先按下方「我的資料」可自動帶入。'});
+T('t2-why',K2,'這些設定在做什麼',['設定','作用'],[['`user.name`、`user.email`','每個 commit 記錄是誰存的；email 要和 GitHub 一致'],['`init.defaultBranch main`','新 repo 的主分支叫 `main`，和 GitHub 一致'],['`core.editor`','Git 需要輸入文字時，開 VS Code 而不是 vim'],['`--list`','應看到 user.name、user.email、init.defaultbranch=main、core.editor']]);
+S('t2-login',K2,'VS Code 登入 GitHub',[['左下角「帳戶」圖示 → 「使用 GitHub 登入」'],['在瀏覽器按「**Authorize**」'],['回到 VS Code',null,'帳戶選單出現自己的 GitHub 帳號']],{note:'之後在 VS Code 裡 push，會沿用這次登入，不用輸入密碼'});
+X('t2-pass',K2,PASS,['確認清單全部打勾（Git、VS Code、`git config`）','VS Code 已登入 GitHub']);
+
+/* ===== 第 3 站 ===== */
+P('t3-diff',K3,'Git 和 GitHub 差在哪',[['Git',['裝在你的電腦','不用網路也能用','負責存版本']],['GitHub',['放 repo 的網站','備份與分享','多人協作']]]);
+K('t3-remote',K3,'本機與遠端',['電腦上一份：**本機**','GitHub 上一份：**遠端**','遠端在你電腦裡預設叫 `origin`','push、pull 讓兩邊一致']);
+S('t3-new1',K3,'在 GitHub 建立 repo（1/2）',[['右上角 `+` → 「New repository」'],['Repository name 填','travel-plan'],['Description 填','我的旅遊計畫'],['選「**Public**」，勾選「**Add a README file**」']]);
+S('t3-new2',K3,'在 GitHub 建立 repo（2/2）',[['按「Create repository」',null,'進到 repo 頁面，看到 README.md 與一個 commit'],['認識頁面：檔案列表、「1 Commit」歷史、綠色「Code」按鈕（下載網址）']]);
+S('t3-clone1',K3,'用 VS Code 下載 clone（1/2）',[['repo 頁面按綠色「Code」→「HTTPS」→ 複製圖示',null,'網址像 https://github.com/你的帳號/travel-plan.git'],['VS Code：「檔案 → 關閉資料夾」'],['左側「原始檔控制」→「複製存放庫」，貼上網址，Enter']]);
+S('t3-clone2',K3,'用 VS Code 下載 clone（2/2）',[['選擇家目錄裡的 `git-course` →「選取為存放庫目的地」'],['右下角按「開啟」'],['若問是否信任作者 →「是，我信任作者」',null,'檔案總管出現 TRAVEL-PLAN 與 README.md']]);
+S('t3-ui',K3,'認識 VS Code 畫面',[['檔案總管：專案裡的檔案'],['原始檔控制：哪些檔案改了，在這裡存版本'],['左下角狀態列：目前分支 `main`'],['開 VS Code 終端機，輸入','ls -a','看得到 .git 資料夾']],{note:'`.git` 存著所有歷史，不要手動修改或刪除'});
+X('t3-pass',K3,PASS,['GitHub 上有自己的 `travel-plan`','VS Code 開著 `travel-plan`，左下角顯示 `main`']);
+
+/* ===== 第 4 站 ===== */
+T('t4-box',K4,'存版本像寄包裹',['位置','比喻','VS Code 哪裡看'],[['工作區','桌上正在改的東西','「變更」'],['暫存區（stage）','放進箱子準備寄','「暫存的變更」'],['commit','封箱貼標籤，存成一個版本','「圖表」']]);
+T('t4-letter',K4,'檔案旁邊的字母',['字母','意思'],[['`U`','新檔案，Git 還沒追蹤'],['`M`','已修改'],['`A`','已加入暫存區']]);
+S('t4-new',K4,'新增 plan.md',[['檔案總管「新增檔案」，檔名輸入','plan.md'],['貼上右邊內容，Ctrl＋S（macOS ⌘＋S）存檔'],['看原始檔控制圖示',null,'出現數字 1，plan.md 旁邊是 U']],{aside:['plan.md','# 旅遊計畫\n\n- 目的地：花蓮\n- 日期：2027/1/10–1/12\n']});
+S('t4-mod',K4,'修改既有檔案',[['打開 `README.md`，加一行下面的文字，存檔','這是我的 Git 練習','README.md 旁邊是 M'],['在原始檔控制面板點 `README.md`',null,'左右對照，右邊綠色是新加的內容']]);
+S('t4-commit',K4,'加入暫存區並 commit',[['滑鼠移到「變更」，按 `+`（暫存所有變更）',null,'兩個檔案移到「暫存的變更」'],['上方訊息欄輸入','新增旅遊計畫與說明'],['按「認可」（Commit）',null,'面板清空，按鈕變成「同步變更 ↑1」']]);
+S('t4-push',K4,'第一次 push 到 GitHub',[['按「同步變更 ↑1」→ 確認視窗按「確定」'],['要求登入 → 按「允許」，在瀏覽器授權',null,'按鈕消失'],['回 GitHub 重新整理',null,'看到 plan.md，commit 數變 2'],['點「2 Commits」',null,'看到你的訊息與頭像']],{note:'你的作品上線了！'});
+P('t4-msg',K4,'好的 commit 訊息',[['好',['新增第一天行程','標註公休日','住宿改海景民宿']],['壞',['更新','修改','aaa']]],'一句話說清楚改了什麼；一次 commit 只做一件事');
+S('t4-more',K4,'實作：再做兩次',[['在 `plan.md` 加上右邊「第一天」→ 暫存 → commit 訊息 → 同步變更','新增第一天行程'],['再加「第二天」→ 暫存 → commit 訊息 → 同步變更','新增第二天行程']],{aside:['plan.md 追加','\n## 第一天\n\n- 09:00 抵達花蓮站\n- 12:00 午餐\n- 15:00 七星潭\n\n## 第二天\n\n- 09:00 太魯閣\n- 12:00 午餐\n- 15:00 市區散步\n']});
+X('t4-pass',K4,PASS,['GitHub 上的 `travel-plan` 至少有 4 個 commit','原始檔控制面板沒有未 commit 的修改']);
+
+/* ===== 第 5 站 ===== */
+K('t5-remote',K5,'遠端也會變',['同事 push 了','你在別台電腦改了','本機要 **pull** 才拿得到'],'好習慣：開工先 pull，做完就 push');
+S('t5-web',K5,'實作：在 GitHub 網頁修改',[['`plan.md` → 右上角鉛筆圖示，在最後加上右邊的預算'],['按「Commit changes...」'],['Commit message 填','新增預算'],['選「Commit directly to the main branch」→「Commit changes」']],{aside:['plan.md 追加','\n## 預算\n\n- 交通：2000\n- 住宿：4000\n']});
+S('t5-pull',K5,'把網頁修改 pull 回本機',[['回 VS Code 看 `plan.md`',null,'還沒有預算，因為還沒 pull'],['原始檔控制右上角 `…` →「提取」（Pull）',null,'plan.md 出現預算']]);
+P('t5-hist',K5,'三個地方看歷史',[['VS Code「圖表」',['全部 commit','訊息、作者、時間']],['檔案「時間軸」',['檔案右鍵 →「開啟時間軸」','只看單一檔案的紀錄']],['GitHub「Commits」',['點任一 commit','紅：刪除的行；綠：新增的行']]]);
+X('t5-pass',K5,PASS,['本機的 `plan.md` 有在網頁上加的預算']);
+
+/* ===== 第 6 站 ===== */
+K('t6-why',K6,'為什麼要學指令',['教學與錯誤訊息都是指令','按鈕沒有的功能，指令都有','換工具也通用']);
+T('t6-map',K6,'按鈕對應的指令',['上午做的事','指令'],[['複製存放庫','`git clone 網址`'],['看哪些檔案改了／改了什麼','`git status`、`git diff`'],['按 `+` 加入暫存區','`git add 檔名`（全部：`git add .`）'],['按認可','`git commit -m "訊息"`'],['推上 GitHub／拿回來','`git push`、`git pull`'],['看歷史','`git log --oneline`']]);
+S('t6-a',K6,'用指令跑一次（1/3）',[['在 VS Code 開新終端機','pwd','路徑結尾是 /travel-plan'],['確認狀態','git status','nothing to commit, working tree clean'],['在 `plan.md` 最後加上，存檔','## 第三天'],['再看狀態','git status','plan.md 紅色，在 Changes not staged for commit']]);
+S('t6-b',K6,'用指令跑一次（2/3）',[['看改了什麼（出現 `:` 按 `q` 離開）','git diff','新增的行前面有 +'],['加入暫存區','git add plan.md'],['再看狀態','git status','plan.md 綠色，在 Changes to be committed'],['commit','git commit -m "新增第三天標題"','1 file changed, 1 insertion(+)']]);
+S('t6-c',K6,'用指令跑一次（3/3）',[['推上 GitHub','git push','最後一行類似 main -> main'],['看歷史','git log --oneline','一行一個 commit，最上面是剛才那個'],['到 GitHub 網頁再改一次 `plan.md` 並 commit，回終端機','git pull','顯示 Fast-forward']]);
+T('t6-status',K6,'看懂 git status',['標題','意思','顏色'],[['`Untracked files`','新檔案，還沒追蹤','紅'],['`Changes not staged for commit`','改了，還沒暫存','紅'],['`Changes to be committed`','已暫存，等 commit','綠']],'動作前後都打一次 `git status`');
+T('t6-two',K6,'兩種開始方式',['做法','適用','流程'],[['GitHub 先建','全新專案','建 repo → `git clone`'],['本機先建','電腦裡已有資料夾','`git init` → commit → GitHub 建空 repo → `git remote add` → `git push -u`']]);
+S('t6-i1',K6,'用 git init 從本機開始（1/4）',[['回課程資料夾','cd ~/git-course'],['建立新資料夾','mkdir reading-list'],['進入','cd reading-list'],['還沒被 Git 管理','git status','fatal: not a git repository']]);
+S('t6-i2',K6,'用 git init 從本機開始（2/4）',[['初始化','git init','Initialized empty Git repository in .../reading-list/.git/'],['看隱藏檔','ls -a','出現 .git 資料夾'],['建立檔案','echo "# 我的書單" > books.md'],['加入暫存區','git add books.md']]);
+S('t6-i3',K6,'用 git init 從本機開始（3/4）',[['commit','git commit -m "建立書單"'],['還沒連到 GitHub','git remote -v','沒有任何輸出'],['GitHub 建**空的** repo：`+` → New repository，名稱 `reading-list`','reading-list','不要勾 README、.gitignore、license'],['建好後複製頁面上的 HTTPS 網址',null,'看到「…or push an existing repository from the command line」']]);
+S('t6-i4',K6,'接上 GitHub（4/4）',[['加上遠端（換成自己的帳號）','git remote add origin https://github.com/{{帳號}}/reading-list.git'],['確認','git remote -v','出現 origin … (fetch) 與 (push)'],['第一次 push 加 `-u`','git push -u origin main',"branch 'main' set up to track 'origin/main'"],['回 GitHub 重新整理',null,'看到 books.md；之後只要 `git push`']]);
+T('t6-empty',K6,'為什麼 repo 要是空的 + 常見錯誤',['訊息','怎麼救'],[['勾 README → 多一個你電腦沒有的 commit → 第一次 push 被拒絕','刪掉 GitHub repo，重建**空的**'],['`remote origin already exists`','`git remote set-url origin 正確網址`'],['`src refspec main does not match any`','先 commit；用 `git branch` 確認分支名稱']],'VS Code「初始化存放庫」「發佈至 GitHub」按鈕，背後做的就是這三步');
+S('t6-back',K6,'回到 travel-plan',[['切回 travel-plan','cd ~/git-course/travel-plan']]);
+X('t6-pass',K6,PASS,['`travel-plan` 在 GitHub 多一個用指令做的 commit','`git status` 顯示 `working tree clean`','GitHub 上有 `reading-list`，裡面有 `books.md`','終端機已回到 `travel-plan` 資料夾']);
+
+/* ===== 第 7 站 ===== */
+B('t7-ignore',K7,'.gitignore：告訴 Git 哪些不要管','.gitignore','notes-private.txt\n.DS_Store\nThumbs.db\n',{items:['系統產生的檔案：`.DS_Store`、`Thumbs.db`','含密碼的設定檔','已 commit 過的檔案，加進去不會自動消失']});
+K('t7-pw',K7,'密碼不能上 GitHub',['Public repo 全世界看得到','刪掉檔案，歷史裡還在','不小心推上去：立刻到該服務撤銷並更換密碼'],'⚠️ 不要把密碼、金鑰或個資 commit 上去',true);
+S('t7-g1',K7,'建立 .gitignore（1/2）',[['在 `travel-plan` 建立 `notes-private.txt`，隨便寫幾個字存檔'],['看狀態','git status','notes-private.txt 列在 Untracked files'],['建立 `.gitignore`，貼上右邊內容，存檔'],['再看狀態','git status','notes-private.txt 不見了，只剩 .gitignore']],{aside:['.gitignore','notes-private.txt\n.DS_Store\nThumbs.db\n']});
+S('t7-g2',K7,'建立 .gitignore（2/2）',[['加入暫存區','git add .gitignore'],['commit','git commit -m "新增 .gitignore"'],['push','git push']]);
+T('t7-undo',K7,'三種後悔藥',['情況','VS Code','指令'],[['改壞了，還沒暫存','「捨棄變更」↶','`git restore 檔名`'],['已暫存，想拿出來','「暫存的變更」按 `−`','`git restore --staged 檔名`'],['已 commit 並 push','—','`git revert 編號` → `git push`']]);
+S('t7-r1',K7,'還沒暫存：restore 救回',[['把 `plan.md` 全部刪掉，存檔'],['看狀態','git status','plan.md 是 modified'],['救回來','git restore plan.md','內容回來，git status 是 clean']]);
+S('t7-r2',K7,'已暫存：拿出暫存區',[['在 `plan.md` 加一行，存檔，然後','git add plan.md'],['拿出暫存區','git restore --staged plan.md','回到 Changes not staged for commit，修改還在'],['也捨棄這行修改','git restore plan.md']]);
+S('t7-v1',K7,'已 push：用 revert 抵銷（1/2）',[['把 `plan.md` 目的地改成「火星」，commit 並 push','git commit -am "改目的地"'],['推上去','git push'],['看歷史，複製「改目的地」前面的 7 碼編號','git log --oneline'],['抵銷（編號換成你的）','git revert 編號','VS Code 開啟分頁，訊息 Revert "改目的地"']]);
+S('t7-v2',K7,'已 push：用 revert 抵銷（2/2）',[['直接關閉那個分頁',null,'終端機顯示新的 commit'],['push','git push'],['看歷史','git log --oneline','最上面兩個是 Revert "改目的地" 與 改目的地；目的地恢復原狀']],{note:'revert 是新增一個「反向」commit，歷史完整保留。push 過的一律用 revert，不要用 `reset --hard`、`push --force`'});
+X('t7-pass',K7,PASS,['GitHub 上有 `.gitignore`，但沒有 `notes-private.txt`','`git log --oneline` 看得到 `Revert "..."` commit']);
+
+/* ===== 第 8 站 ===== */
+K('t8-intro',K8,'分支是平行的草稿',['在分支上試新想法，不影響 `main`','確定要了再合併回來','衝突：兩條分支改了同一行，請你決定'],'切換分支前先 commit，讓工作區保持乾淨');
+T('t8-cmds',K8,'分支指令',['動作','VS Code','指令'],[['建立並切換','左下角分支名 →「建立新分支...」','`git switch -c day3`'],['列出分支','左下角分支名','`git branch`'],['切換','左下角分支名 → 選擇','`git switch main`'],['合併到目前分支','`…` →「分支」→「合併...」','`git merge day3`'],['推送新分支','「發佈分支」','`git push -u origin day3`'],['刪除已合併','`…` →「分支」→「刪除分支...」','`git branch -d day3`']]);
+S('t8-m1',K8,'沒有衝突的合併（1/2）',[['建立並切換到 day3','git switch -c day3',"Switched to a new branch 'day3'，左下角變 day3"],['在 `plan.md`「## 第三天」下加三個行程，存檔'],['加入暫存區','git add plan.md'],['commit','git commit -m "新增第三天行程"']]);
+S('t8-m2',K8,'沒有衝突的合併（2/2）',[['切回 main','git switch main','第三天行程不見了，它還在 day3 上'],['合併','git merge day3','Fast-forward，行程回來了'],['推上 GitHub','git push'],['刪除分支','git branch -d day3','Deleted branch day3']]);
+S('t8-c1',K8,'製造衝突（1/2）',[['建立 hotel 分支','git switch -c hotel'],['在 `plan.md` 日期下加一行並 commit','- 住宿：海景民宿'],['commit','git commit -am "住宿改海景民宿"'],['切回 main','git switch main']]);
+S('t8-c2',K8,'製造衝突（2/2）',[['在 `plan.md` **同一個位置**加一行，存檔','- 住宿：市區飯店'],['commit','git commit -am "住宿改市區飯店"'],['合併 hotel','git merge hotel','CONFLICT (content): Merge conflict in plan.md'],['看狀態','git status','plan.md 在 Unmerged paths']]);
+B('t8-mark',K8,'看懂衝突標記','plan.md（打開後會看到）','<<<<<<< HEAD\n- 住宿：市區飯店\n=======\n- 住宿：海景民宿\n>>>>>>> hotel\n',{items:['上半：目前分支（`main`）','下半：要合併進來的分支（`hotel`）','衝突不是錯誤，是 Git 在問你問題']});
+S('t8-fix',K8,'解衝突五步驟',[['VS Code 開 `plan.md`，按「接受目前／傳入／兩者的變更」，或自己改成想要的內容'],['刪乾淨 `<<<<<<<`、`=======`、`>>>>>>>`，存檔'],['加入暫存區','git add plan.md'],['完成合併','git commit','開啟分頁，訊息 Merge branch \'hotel\'，關閉分頁即完成']],{note:'想放棄：還沒 commit 前執行 `git merge --abort`'});
+S('t8-end',K8,'解完衝突之後',[['推上 GitHub','git push'],['刪除分支','git branch -d hotel'],['原始檔控制展開「圖表」',null,'看得到分岔再合併的線'],['放棄這次合併（需要時）','git merge --abort']]);
+X('t8-pass',K8,PASS,['「圖表」看得到分岔再合併的線','`plan.md` 沒有殘留的衝突標記','`main` 已 push 到 GitHub']);
+
+/* ===== 第 9 站 ===== */
+K('t9-intro',K9,'Pull Request：請求把分支合併進 main',['合併前先讓人看過','可以討論、修改','PR 說明寫：改了什麼、為什麼、請看哪裡']);
+F('t9-flow',K9,'團隊的標準流程','開分支 → commit → push 分支 → 開 PR\n→ review → 合併 → 刪分支 → 切回 main 並 pull');
+S('t9-a',K9,'開一個 PR（1/2）',[['建立 food 分支','git switch -c food'],['在 `plan.md` 加上右邊「美食清單」，存檔'],['加入暫存區並 commit','git add plan.md'],['commit','git commit -m "新增美食清單"']],{aside:['plan.md 追加','\n## 美食清單\n\n- 公正包子\n- 炸彈蔥油餅\n- 液香扁食\n']});
+S('t9-b',K9,'開一個 PR（2/2）',[['push 分支（或 VS Code「發佈分支」）','git push -u origin food'],['GitHub 黃色提示按「Compare & pull request」；base `main` ← compare `food`'],['標題填','新增美食清單'],['說明填','新增三家想去的店，請確認營業時間']]);
+S('t9-c',K9,'review 與修改',[['「Files changed」看差異；某一行按藍色 `+`，留言','這家週一公休'],['「Start a review」→「Finish your review」→「Comment」→「Submit review」'],['VS Code（仍在 `food`）修改，commit','git commit -am "標註公休日"'],['push，回 PR 重新整理','git push','Commits 頁籤多一個 commit']]);
+S('t9-d',K9,'合併並收尾',[['「Conversation」按「Merge pull request」→「Confirm merge」→「Delete branch」',null,'紫色 Merged 標籤'],['本機切回 main','git switch main'],['拿回合併後的內容','git pull','plan.md 有美食清單'],['刪除本機分支','git branch -d food']]);
+S('t9-e',K9,'網頁上解 PR 衝突（1/3）',[['建立 budget 分支','git switch -c budget'],['把「住宿：4000」改成「住宿：5000」，commit','git commit -am "調整住宿預算"'],['push','git push -u origin budget'],['GitHub 開 PR：base `main` ← compare `budget`，標題','調整住宿預算']]);
+S('t9-f',K9,'網頁上解 PR 衝突（2/3）',[['**先不要合併**。到 GitHub 的 `main` 直接編輯 `plan.md`，把同一行改成「住宿：3500」並 commit'],['回 PR 頁面',null,'This branch has conflicts that must be resolved'],['按「Resolve conflicts」，在網頁編輯器刪掉衝突標記，留下要的內容'],['「Mark as resolved」→「Commit merge」→「Merge pull request」→「Delete branch」']]);
+S('t9-g',K9,'網頁上解 PR 衝突（3/3）',[['切回 main','git switch main'],['拿回合併結果','git pull'],['刪除本機分支（大寫 `-D`）','git branch -D budget']],{note:'衝突在網頁上解，電腦裡的 `budget` 沒有那個 commit，Git 會以為還沒合併，所以要用 `-D`'});
+X('t9-pass',K9,PASS,['Pull requests → Closed 至少 2 個已合併的 PR，其中一個解過衝突','本機 `main` 已 pull 到最新，`git status` 乾淨']);
+
+/* ===== 第 10 站 ===== */
+S('t10-a',K10,'雙人協作：邀請協作者',[['兩人一組，分成 A 與 B'],['A：自己的 `travel-plan` →「Settings」→「Collaborators」→「Add people」→ 輸入 B 的帳號'],['B：email 或 github.com/notifications 按「Accept invitation」']]);
+S('t10-b',K10,'B clone A 的 repo',[['回課程資料夾','cd ~/git-course'],['clone 成另一個資料夾（A 的帳號換成同伴的）','git clone https://github.com/A的帳號/travel-plan.git partner-plan'],['進入','cd partner-plan'],['開分支','git switch -c suggestion']]);
+S('t10-c',K10,'B 修改並開 PR',[['在 `plan.md` 加上「## 推薦景點」，存檔'],['加入暫存區','git add plan.md'],['commit','git commit -m "推薦景點"'],['push，然後在 A 的 repo 開 PR','git push -u origin suggestion']]);
+K('t10-d',K10,'A review 並合併',['A 在 PR 留言要求修改一處','B 修改後 commit 並 push，PR 自動更新','A 按「Merge pull request」並刪除分支','A 回自己的 `travel-plan` 執行 `git pull`，看到 B 的內容']);
+K('t10-e',K10,'同時修改的衝突',['A、B 各開一條分支，都改目的地那一行，各自開 PR','A 先合併自己的 PR','B 的 PR 出現衝突，由 B「Resolve conflicts」，再請 A 合併','角色互換再做一次']);
+X('t10-pass',K10,PASS,['自己的 repo 有一個由同伴開、自己合併的 PR']);
+K('t10-ai',K10,'AI 彩蛋',['Copilot 產生 commit 訊息','請 AI 解釋錯誤訊息','請 AI 解釋衝突'],'AI 給的指令先看懂再執行，尤其是帶 `--force`、`reset --hard` 的',true);
+
+/* ===== 收尾 ===== */
+F('e-sum',KE,'今天的總結','GitHub 先建：建 repo → git clone 網址\n本機先建：  git init → commit → GitHub 建空 repo\n            → git remote add origin 網址 → git push -u origin main\n每天：      git pull → git switch -c 分支 → 修改 → add → commit → push\n            → 開 PR → 合併 → git switch main → git pull');
+K('e-five',KE,'每天用到的五個指令',['`git status`','`git add`','`git commit`','`git push`','`git pull`']);
+K('e-next',KE,'回家後的下一步',['用 `git init` 把自己的資料夾放上 GitHub，練到不看手冊','Fork 與 `git remote add upstream 網址`','GitHub Pages、Issues、Actions','SSH key、`git rebase`']);
+T('a1',KE,'附錄 A｜指令速查（1/4）',['分類','指令','用途'],[['終端機','`pwd`／`ls`／`cd`／`mkdir`','位置、列檔案、切資料夾、建資料夾'],['設定','`git config --global user.name "名字"`','設定 commit 署名'],['設定','`git config --global user.email "email"`','設定 commit email'],['設定','`git config --global --list`','查看目前設定'],['開始','`git clone 網址`','下載 GitHub 上的 repo'],['開始','`git init`','把目前資料夾變成 Git repo']]);
+T('a2',KE,'附錄 A｜指令速查（2/4）',['分類','指令','用途'],[['遠端','`git remote add origin 網址`','連到 GitHub'],['遠端','`git remote -v`','查看遠端'],['遠端','`git remote set-url origin 網址`','修改遠端網址'],['狀態','`git status`','哪些檔案改了、已暫存'],['狀態','`git diff`／`git diff --staged`','未暫存／已暫存的修改內容'],['存版本','`git add 檔名`／`git add .`','加入暫存區']]);
+T('a3',KE,'附錄 A｜指令速查（3/4）',['分類','指令','用途'],[['存版本','`git commit -m "訊息"`','存成一個 commit'],['歷史','`git log --oneline`','一行一個 commit'],['同步','`git push`／`git push -u origin main`','推上 GitHub／第一次推送'],['同步','`git pull`','拿回最新內容'],['分支','`git branch`／`git switch -c 名稱`','列出／建立並切換'],['分支','`git switch 名稱`／`git merge 名稱`','切換／合併']]);
+T('a4',KE,'附錄 A｜指令速查（4/4）',['分類','指令','用途'],[['分支','`git push -u origin 名稱`','第一次推送新分支'],['分支','`git branch -d 名稱`','刪除已合併的分支'],['復原','`git restore 檔名`','捨棄未暫存的修改'],['復原','`git restore --staged 檔名`','移出暫存區'],['復原','`git revert 編號`','用新 commit 抵銷舊 commit'],['復原','`git merge --abort`','放棄這次合併']]);
+T('b1',KE,'附錄 B｜出錯怎麼救（1/4）',['看到的狀況','怎麼救'],[['左邊一排 `~`，打字沒反應（vim）','Esc → `:q!` → Enter；確認有設定 `core.editor`'],['最下面是 `:` 或 `(END)`','按 `q`'],['`fatal: not a git repository`','`pwd` 確認位置、`cd` 進 repo；新資料夾先 `git init`'],['`Please tell me who you are`','做第 2 站設定名字與 email'],['`remote origin already exists`','`git remote set-url origin 正確網址`']]);
+T('b2',KE,'附錄 B｜出錯怎麼救（2/4）',['看到的狀況','怎麼救'],[['`src refspec main does not match any`','先 commit；`git branch` 確認分支名稱'],['`No configured push destination`／`has no upstream branch`','`git remote add origin 網址`，或 `git push -u origin 分支名稱`'],['commit 訊息打錯，還沒 push','`git commit --amend -m "新訊息"`'],['忘了加檔案，還沒 push','`git add 檔名` 後 `git commit --amend --no-edit`'],['push 出現 `rejected`、`fetch first`','先 `git pull`，解衝突，再 `git push`']]);
+T('b3',KE,'附錄 B｜出錯怎麼救（3/4）',['看到的狀況','怎麼救'],[['push 要求帳號密碼、`Authentication failed`','在 VS Code 重新登入 GitHub，並在 VS Code 終端機 push；不要輸入網站密碼'],['`CONFLICT (content)`','照第 8 站處理；想放棄 `git merge --abort`'],['切分支出現 `would be overwritten`','先 commit，或 `git restore` 捨棄'],['`git branch -d` 出現 `not fully merged`','確認 GitHub 已合併後，改用 `git branch -D 名稱`']]);
+T('b4',KE,'附錄 B｜出錯怎麼救（4/4）',['看到的狀況','怎麼救'],[['push 了錯誤的內容','`git revert 編號` 後 `git push`，不要用 `--force`'],['不小心 commit 了密碼並 push','立刻到該服務撤銷並更換密碼；刪檔不夠，歷史裡還在'],['`git status` 一直看到 `.DS_Store`','加到 `.gitignore`']]);
+K('qa',KE,'Q&A',['謝謝聆聽','手冊附錄：指令速查表、出錯怎麼救']);
+
+/* ===== 渲染 ===== */
+var N=slides.length;
+var stage=document.getElementById('stage');
+var els=slides.map(function(s,i){var e=document.createElement('section');e.className='slide'+(s.cls?' '+s.cls:'');e.id='s-'+s.id;e.setAttribute('aria-label',(i+1)+'. '+s.t);e.dataset.i=i;e.innerHTML=s.html.replace(/<\/div>$/,'<div class="pg">'+(i+1)+' / '+N+'</div></div>');stage.appendChild(e);return e});
+els.forEach(function(e,i){slides[i].text=e.textContent.replace(/\s+/g,' ')});
+
+/* ===== 個人資料 ===== */
+var PKEY='git-github-beginner-profile-v1',prof={name:'',email:'',acc:''};
+try{var pr=JSON.parse(localStorage.getItem(PKEY)||'null');if(pr&&typeof pr==='object'){['name','email','acc'].forEach(function(k){if(typeof pr[k]==='string')prof[k]=pr[k]})}}catch(e){}
+function sub(r){return r.replace(/\{\{名字\}\}/g,prof.name||'你的名字').replace(/\{\{email\}\}/g,prof.email||'GitHub的email').replace(/\{\{帳號\}\}/g,prof.acc||'你的帳號')}
+function fill(root){(root||document).querySelectorAll('[data-raw]').forEach(function(c){c.textContent=sub(c.dataset.raw)})}
+fill();
+function saveProf(){try{localStorage.setItem(PKEY,JSON.stringify(prof))}catch(e){toast('無法儲存個人資料到瀏覽器，本次仍有效')}}
+
+/* ===== 複製 ===== */
+var toastT;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2200)}
+function copyText(txt,btn){
+ var ok=function(){if(btn){var o=btn.textContent;btn.classList.add('done');btn.textContent='已複製';setTimeout(function(){btn.classList.remove('done');btn.textContent=o},1200)}
+  toast(/你的名字|你的帳號|GitHub的email|編號|A的帳號|正確網址/.test(txt)?'已複製。記得把中文提示換成你自己的資料':'已複製，貼到終端機按 Enter')};
+ var fb=function(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('複製失敗，請手動選取')}a.remove()};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,fb)}else fb();
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button.cp'),row=e.target.closest('.cmd'),ic=e.target.closest('.ic');
+ if(b){e.stopPropagation();
+  if(b.classList.contains('cpall')){copyText(Array.prototype.map.call(b.closest('.cmds').querySelectorAll('code'),function(c){return c.textContent}).join('\n'),b)}
+  else if(b.classList.contains('cpblk')){copyText(b.closest('.blk').querySelector('code').textContent,b)}
+  else{copyText(b.closest('.cmd').querySelector('code').textContent,b)}
+  b.blur();return}
+ if(row){copyText(row.querySelector('code').textContent,row.querySelector('.cp'));return}
+ if(ic){copyText(ic.textContent);return}
+ var li=e.target.closest('.chk li');if(li){tick(li)}
+});
+function tick(li){var on=li.classList.toggle('on');li.setAttribute('aria-checked',on)}
+document.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&e.target.matches&&e.target.matches('.chk li')){e.preventDefault();e.stopPropagation();tick(e.target)}},true);
+
+/* ===== 導覽 ===== */
+var cur=0,sp=null;
+function clamp(n){return Math.max(0,Math.min(N-1,n))}
+function go(n,fromSp){n=clamp(n);els[cur].classList.remove('active');cur=n;els[cur].classList.add('active');
+ document.getElementById('bCt').textContent=(cur+1)+' / '+N;
+ document.getElementById('bPrev').disabled=cur===0;document.getElementById('bNext').disabled=cur===N-1;
+ document.getElementById('progress').style.width=((cur+1)/N*100)+'%';
+ document.title=slides[cur].t+'｜Git 與 GitHub 從零開始';
+ if(location.hash!=='#'+(cur+1)){try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+ updateSpeaker()}
+document.getElementById('bPrev').onclick=function(){go(cur-1)};
+document.getElementById('bNext').onclick=function(){go(cur+1)};
+function openDlg(id){var d=document.getElementById(id);if(!d.open)d.showModal()}
+document.querySelectorAll('dialog [data-close]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+document.getElementById('bHelp').onclick=function(){openDlg('dHelp')};
+document.getElementById('bProf').onclick=openProf;
+document.addEventListener('click',function(e){if(e.target.id==='btnProf'||e.target.id==='btnProf2')openProf()});
+function openProf(){document.getElementById('pName').value=prof.name;document.getElementById('pEmail').value=prof.email;document.getElementById('pAcc').value=prof.acc;openDlg('dProf')}
+[['pName','name'],['pEmail','email'],['pAcc','acc']].forEach(function(p){document.getElementById(p[0]).addEventListener('input',function(e){prof[p[1]]=e.target.value.trim();saveProf();fill();updateSpeaker()})});
+document.getElementById('pClear').onclick=function(){prof={name:'',email:'',acc:''};saveProf();openProf();fill();updateSpeaker()};
+
+/* 目錄 */
+var tocSel=0;
+function renderToc(){var q=document.getElementById('tocQ').value.trim().toLowerCase(),ls=document.getElementById('tocList'),h='',cnt=0;
+ slides.forEach(function(s,i){if(!q||(s.t+' '+s.k+' '+s.text).toLowerCase().indexOf(q)>=0){h+='<li data-i="'+i+'" class="'+(cnt===tocSel?'sel':'')+'"><small>'+(i+1)+'</small>'+esc(s.t)+' <small>'+esc(s.k)+'</small></li>';cnt++}});
+ ls.innerHTML=h||'<li>找不到符合的頁面</li>'}
+function openToc(){tocSel=0;document.getElementById('tocQ').value='';renderToc();openDlg('dToc');document.getElementById('tocQ').focus()}
+document.getElementById('bToc').onclick=openToc;
+document.getElementById('tocQ').addEventListener('input',function(){tocSel=0;renderToc()});
+document.getElementById('tocQ').addEventListener('keydown',function(e){var l=document.querySelectorAll('#tocList li[data-i]');
+ if(e.key==='ArrowDown'){e.preventDefault();tocSel=Math.min(l.length-1,tocSel+1);renderToc()}
+ else if(e.key==='ArrowUp'){e.preventDefault();tocSel=Math.max(0,tocSel-1);renderToc()}
+ else if(e.key==='Enter'&&l[tocSel]){go(+l[tocSel].dataset.i);document.getElementById('dToc').close()}});
+document.getElementById('tocList').addEventListener('click',function(e){var li=e.target.closest('li[data-i]');if(li){go(+li.dataset.i);document.getElementById('dToc').close()}});
+
+/* 全螢幕／列印 */
+function toggleFs(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+document.getElementById('bFs').onclick=toggleFs;
+document.addEventListener('fullscreenchange',syncBar);
+document.getElementById('bPrint').onclick=function(){window.print()};
+var barOn=false;
+function syncBar(){document.body.classList.toggle('hidebar',!barOn||!!document.fullscreenElement||!!(sp&&!sp.closed))}
+
+document.addEventListener('keydown',function(e){
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ var t=e.target,tag=t.tagName;
+ if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||t.isContentEditable)return;
+ if(document.querySelector('dialog[open]'))return;
+ if((tag==='BUTTON'||tag==='A')&&(e.key===' '||e.key==='Enter'))return;
+ var k=e.key,h=true;
+ if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.shiftKey))go(cur+1);
+ else if(k==='ArrowLeft'||k==='PageUp'||(k===' '&&e.shiftKey))go(cur-1);
+ else if(k==='Home')go(0);else if(k==='End')go(N-1);
+ else if(k==='o'||k==='O')openToc();
+ else if(k==='f'||k==='F')toggleFs();
+ else if(k==='s'||k==='S')openSpeaker();
+ else if(k==='p'||k==='P')window.print();
+ else if(k==='b'||k==='B'){barOn=!barOn;syncBar()}
+ else if(k==='?')openDlg('dHelp');
+ else h=false;
+ if(h)e.preventDefault()});
+
+/* ===== 講稿 ===== */
+var NKEY='git-github-beginner-notes-v1',notes={},notesErr='',corrupt=false;
+try{var raw=localStorage.getItem(NKEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'&&!Array.isArray(o)){Object.keys(o).forEach(function(k){if(typeof o[k]==='string')notes[k]=o[k]})}else throw new Error('x')}}
+catch(e){corrupt=true;notesErr='本機講稿資料毀損或無法讀取，已保留原始資料；本次編輯只暫存在記憶體，無法持久保存，請自行複製備份。'}
+var defaultNotes={};
+function saveNotes(){if(corrupt)return;try{localStorage.setItem(NKEY,JSON.stringify(notes));notesErr=''}catch(e){notesErr='無法儲存到瀏覽器（儲存空間不可用）。內容仍在記憶體，請複製備份。'}}
+
+/* ===== 講者視窗 ===== */
+var spCss='body{background:#f3ece3;margin:0;padding:1rem;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#2b2420}.g{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem;height:calc(100vh - 2rem)}.l{display:flex;flex-direction:column;gap:.6rem;min-height:0}.l h1{margin:0;font-size:1.4rem}.l .n{color:#d9480f;font-weight:700}.l .nx{font-size:.95rem;color:#6f6259}.b button{font:inherit;padding:.5rem 1.1rem;margin-right:.5rem;border:0;border-radius:.5rem;background:#d9480f;color:#fff;cursor:pointer}.b button:disabled{opacity:.35}textarea{flex:1;min-height:6rem;width:100%;font:inherit;font-size:1rem;padding:.6rem;border:1px solid #e0d2c3;border-radius:.5rem;resize:none}.st{font-size:.85rem;color:#23724a}.st.err{color:#c62828;font-weight:700}.tip{font-size:.82rem;color:#6f6259;line-height:1.5}.r{display:flex;flex-direction:column;gap:.7rem;overflow:auto}.pvl{font-size:.85rem;color:#6f6259;margin-bottom:.2rem}.pv{position:relative;aspect-ratio:16/9;border:1px solid #d8c8b8;overflow:hidden;background:#fbf7f1;pointer-events:none}.none{color:#6f6259;font-size:.95rem}';
+function openSpeaker(){
+ if(sp&&!sp.closed){sp.focus();return}
+ sp=window.open('','git_ppt_speaker','width=1280,height=800');
+ if(!sp){toast('彈出視窗被阻擋，請允許此頁面彈出視窗後再按 S');return}
+ var d=sp.document;d.open();
+ d.write('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>講者視窗</title><style>'+document.getElementById('css').textContent+spCss+'</style><\/head><body><div class="g"><div class="l"><h1><span class="n" id="spN"></span> <span id="spT"></span></h1><div class="nx" id="spNx"></div><div class="b"><button id="spP" type="button">◀ 上一頁</button><button id="spX" type="button">下一頁 ▶</button></div><label for="spNotes" style="font-weight:700">本頁講稿（自動儲存）</label><textarea id="spNotes" placeholder="在這裡寫本頁講稿"></textarea><div class="st" id="spSt"></div><div class="tip">使用延伸顯示：此視窗留在自己的螢幕，把簡報視窗拖到投影螢幕後按 F 全螢幕。鏡像顯示時觀眾也會看到此視窗。講稿只存在這個瀏覽器與這個檔案位置，不會寫回 HTML；無痕模式或清除網站資料會遺失。</div></div><div class="r" id="spR"></div></div><\/body><\/html>');
+ d.close();
+ d.getElementById('spP').onclick=function(){go(cur-1)};
+ d.getElementById('spX').onclick=function(){go(cur+1)};
+ d.getElementById('spNotes').addEventListener('input',function(e){notes[slides[cur].id]=e.target.value;saveNotes();spStatus()});
+ d.addEventListener('keydown',function(e){if(e.target.tagName==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){go(cur+1);e.preventDefault()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(cur-1);e.preventDefault()}});
+ sp.addEventListener('pagehide',function(){setTimeout(function(){if(sp&&sp.closed){sp=null;syncBar()}},50)});
+ syncBar();updateSpeaker();
+}
+function spStatus(){if(!sp||sp.closed)return;var s=sp.document.getElementById('spSt');s.className='st'+(notesErr?' err':'');s.textContent=notesErr||'已自動儲存於這個瀏覽器'}
+function updateSpeaker(){
+ if(!sp||sp.closed)return;var d=sp.document;
+ d.getElementById('spN').textContent=(cur+1)+' / '+N;d.getElementById('spT').textContent=slides[cur].t;
+ d.getElementById('spNx').textContent=cur<N-1?'下一頁：'+slides[cur+1].t:'已是最後一頁';
+ d.getElementById('spP').disabled=cur===0;d.getElementById('spX').disabled=cur===N-1;
+ var ta=d.getElementById('spNotes'),key=slides[cur].id;
+ ta.value=(notes[key]!==undefined?notes[key]:(defaultNotes[key]!==undefined?defaultNotes[key]:''));
+ spStatus();
+ var r=d.getElementById('spR');r.innerHTML='';
+ if(cur>=N-1){r.innerHTML='<div class="none">沒有後續投影片</div>';return}
+ for(var i=cur+1;i<=Math.min(N-1,cur+3);i++){
+  var w=d.createElement('div'),lb=d.createElement('div'),pv=d.createElement('div');
+  lb.className='pvl';lb.textContent='第 '+(i+1)+' 頁｜'+slides[i].t;pv.className='pv';
+  var c=d.importNode(els[i],true);c.classList.add('active');c.removeAttribute('id');c.setAttribute('inert','');pv.appendChild(c);
+  w.appendChild(lb);w.appendChild(pv);r.appendChild(w)}
+}
+document.getElementById('bSpk').onclick=openSpeaker;
+window.addEventListener('beforeunload',function(){if(sp&&!sp.closed)sp.close()});
+window.addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n&&n-1!==cur)go(n-1)});
+syncBar();
+go(parseInt(location.hash.slice(1),10)?parseInt(location.hash.slice(1),10)-1:0);
+window.__slides=slides;
+})();
+</script>
+</body>
+</html>
