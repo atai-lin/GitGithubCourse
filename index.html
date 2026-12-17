@@ -67,6 +67,8 @@ td{background:var(--paper)}
 .cover h1 span{color:var(--acc)}
 .cover .sub{font-size:calc(var(--u)*2.8);color:var(--mute)}
 .cover .tag{display:inline-block;align-self:flex-start;background:var(--acc);color:#fff;font-size:calc(var(--u)*2);font-weight:700;border-radius:calc(var(--u)*2);padding:calc(var(--u)*.5) calc(var(--u)*1.8)}
+.cvr{display:grid;grid-template-columns:1fr auto;gap:calc(var(--u)*4);align-items:center;flex:1}.cvr>div:first-child{display:flex;flex-direction:column;gap:calc(var(--u)*2)}.cover h1{font-size:calc(var(--u)*6.4)}.qr{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.8);background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.6)}.qrb{width:calc(var(--u)*20);height:calc(var(--u)*20)}.qrb svg{width:100%;height:100%;display:block}.qrt{font-size:calc(var(--u)*1.8);font-weight:700}.qr a{font-size:calc(var(--u)*1.7);color:#a73705;font-weight:700;text-decoration:none}
+@media (max-width:760px){.cvr{grid-template-columns:1fr}}
 .who{display:grid;grid-template-columns:.8fr 1.4fr;gap:calc(var(--u)*3);align-items:center;flex:1}
 .who .nm{font-size:calc(var(--u)*8.5);font-weight:900;color:var(--acc);line-height:1}
 .who .ti{font-size:calc(var(--u)*2.6);margin-top:calc(var(--u)*1.2);line-height:1.4}
@@ -112,7 +114,45 @@ body.hidebar .toast{bottom:1rem}
  .cover h1{font-size:calc(var(--u)*5)}
  .bar .hint{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.stIc{position:absolute;right:calc(var(--u)*4.5);top:calc(var(--u)*2.4);width:calc(var(--u)*7);height:calc(var(--u)*7);background:var(--acc2);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1)}
+.stIc svg{width:100%;height:100%;display:block}
+.ico{display:inline-block;width:calc(var(--u)*2.8);height:calc(var(--u)*2.8);vertical-align:calc(var(--u)*-.6);margin-right:calc(var(--u)*.7)}
+.ico svg{width:100%;height:100%;display:block}
+.split2{display:grid;grid-template-columns:1.05fr .95fr;gap:calc(var(--u)*2.5);align-items:center;flex:1;min-height:0}
+.split2 .col{display:flex;flex-direction:column;gap:calc(var(--u)*1.3)}
+.vis{display:flex;justify-content:center;align-items:center}
+.vis svg{width:100%;height:auto;max-height:calc(var(--u)*28);display:block}
+.vis.wide svg{max-height:calc(var(--u)*11)}
+.flw{display:flex;align-items:stretch;gap:calc(var(--u)*.6);width:100%}
+.fn{flex:1;min-width:0;background:var(--paper);border:calc(var(--u)*.2) solid var(--acc);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.9) calc(var(--u)*.8);text-align:center;font-size:calc(var(--u)*2);font-weight:700;line-height:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.3)}
+.fn small{font-size:calc(var(--u)*1.5);font-weight:400;color:var(--mute)}
+.fn .ico{margin:0;width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);vertical-align:0}
+.fn.g{border-color:var(--ok)}.fn.b{border-color:#1a5fb4}
+.fa{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:calc(var(--u)*1.5);font-weight:700;color:var(--acc);min-width:calc(var(--u)*6)}
+.fa::after{content:"→";font-size:calc(var(--u)*3)}
+.fa.back::after{content:"←"}
+.flr{display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.flr .lb{font-size:calc(var(--u)*2.2);font-weight:700;color:var(--mute)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2)}
+.bd{background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*2);text-align:center;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1)}
+.bd b{width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:calc(var(--u)*2);display:grid;place-items:center;color:#fff;font-size:calc(var(--u)*5.5);font-family:ui-monospace,Menlo,Consolas,monospace}
+.bd span{font-size:calc(var(--u)*2.4);font-weight:700}
+.bd small{font-size:calc(var(--u)*1.8);color:var(--mute)}
+.dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;margin-right:.4em;vertical-align:-.1em}
+.dot.r{background:#d32f2f}.dot.g{background:#2e9e5b}
+.rt{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*1.2);position:relative}
+.rtrow{display:contents}
+.rc{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*3.6) calc(var(--u)*1) calc(var(--u)*1.6);text-align:center}
+.rc .rn{position:absolute;top:calc(var(--u)*-1.5);left:50%;transform:translateX(-50%);width:calc(var(--u)*3);height:calc(var(--u)*3);border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:calc(var(--u)*1.7);box-shadow:0 0 0 calc(var(--u)*.4) var(--bg)}
+.rc .rtt{font-size:calc(var(--u)*2.3);font-weight:800;line-height:1.3}
+.rc .rd{font-size:calc(var(--u)*1.8);color:var(--mute);margin-top:calc(var(--u)*.4);line-height:1.35}
+.rtw{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*3.2) calc(var(--u)*1.2);position:relative;padding-top:calc(var(--u)*1.5)}
+.rtw::before{content:"";position:absolute;left:10%;right:10%;top:calc(var(--u)*1.5);height:calc(var(--u)*.3);background:var(--acc);opacity:.35}
+.rtw .rc:nth-child(n+6){margin-top:0}
+.chk li.on .box{animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:760px){.split2{grid-template-columns:1fr}.flw{flex-direction:column}.fa::after{content:"↓"}.fa.back::after{content:"↑"}.badges,.rtw{grid-template-columns:1fr}.rtw::before{display:none}.stIc{display:none}.rtw{gap:calc(var(--u)*3)}}
 @media print{
  @page{size:13.333in 7.5in;margin:0}
  html,body{height:auto;background:#fff}
@@ -199,7 +239,7 @@ var K0='開場',K1='第 1 站｜終端機生存技能',K2='第 2 站｜環境確
 var PASS='✔ 過關檢查';
 
 /* ===== 開場 ===== */
-slides.push({id:'cover',k:K0,t:'Git 與 GitHub 從零開始',cls:'cover',html:'<div class="in"><span class="tag">七小時實作工作坊</span><h1>Git 與 GitHub<br><span>從零開始</span></h1><div class="sub">從零到第一個 Pull Request｜用 VS Code 與 GitHub 學會版本控制<br>講者：ATai</div></div>'});
+slides.push({id:'cover',k:K0,t:'Git 與 GitHub 從零開始',cls:'cover',html:'<div class="in"><div class="cvr"><div><span class="tag">實作工作坊</span><h1>Git 與 GitHub<br><span>從零開始</span></h1><div class="sub">從零到第一個 Pull Request｜用 VS Code 與 GitHub 學會版本控制<br>講者：ATai</div></div><div class="qr"><div class="qrb"><svg viewBox="0 0 31 31" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" class="segno"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#2b2420" d="M1 1.5h7m2 0h2m3 0h1m3 0h2m2 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m2 0h2m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h5m1 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m3 0h3m1 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h2m1 0h6m1 0h1m-20 1h1m1 0h1m1 0h1m1 0h1m3 0h4m3 0h1m1 0h2m3 0h1m2 0h1m-28 1h3m1 0h2m1 0h4m1 0h3m1 0h1m3 0h4m1 0h1m2 0h1m-29 1h1m1 0h1m1 0h4m2 0h2m4 0h1m1 0h1m1 0h2m1 0h2m1 0h3m-29 1h1m1 0h1m4 0h3m2 0h4m1 0h4m2 0h2m2 0h1m-28 1h1m3 0h6m1 0h3m1 0h3m3 0h2m2 0h1m1 0h2m-29 1h1m4 0h1m1 0h2m4 0h2m1 0h1m3 0h3m2 0h1m2 0h1m-29 1h2m1 0h2m1 0h2m2 0h1m1 0h3m1 0h2m3 0h1m1 0h3m1 0h2m-28 1h3m4 0h4m1 0h1m1 0h5m1 0h1m1 0h1m1 0h1m1 0h1m-28 1h1m5 0h1m1 0h1m1 0h4m3 0h6m2 0h1m1 0h2m-28 1h1m3 0h1m1 0h2m2 0h1m1 0h2m1 0h1m3 0h3m2 0h2m1 0h1m-29 1h1m2 0h2m1 0h1m4 0h4m2 0h1m6 0h1m2 0h2m-28 1h4m3 0h1m4 0h3m1 0h2m1 0h1m4 0h1m1 0h1m-28 1h1m3 0h4m2 0h1m1 0h2m1 0h2m3 0h5m-17 1h1m1 0h1m2 0h1m2 0h2m1 0h2m3 0h1m1 0h3m-29 1h7m3 0h1m1 0h1m4 0h1m1 0h2m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m3 0h5m1 0h3m1 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h2m2 0h5m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h2m1 0h2m2 0h2m3 0h1m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h6m2 0h1m1 0h2m3 0h3m2 0h1m-29 1h1m5 0h1m2 0h1m2 0h2m1 0h6m1 0h1m4 0h1m-28 1h7m1 0h1m1 0h2m5 0h1m2 0h1m3 0h1m2 0h2"/></svg></div><div class="qrt">掃描或開啟課程網站</div><a href="https://atai-lin.github.io/GitGithubCourse" target="_blank" rel="noopener">atai-lin.github.io/GitGithubCourse</a><a href="https://is.gd/OZf9Rt" target="_blank" rel="noopener">短網址：is.gd/OZf9Rt</a></div></div></div>'});
 slides.push({id:'speaker',k:K0,t:'講者介紹',html:'<div class="in"><div class="hd"><div class="kick">'+K0+'</div><h2>講者介紹</h2></div><div class="who"><div><div class="nm">ATai</div><div class="ti">微軟最有價值專家<br>Microsoft MVP</div></div><div class="cards"><div class="card"><h3>社群參與</h3><p>Google Developer Group Taichung Organizer；Study4、台中前端社群核心成員</p></div><div class="card"><h3>研討會講者</h3><p>.NET Conf、Google Cloud Summit、Hello World Dev Conference 等各大技術研討會</p></div><div class="card"><h3>技術著作</h3><p>《ASP.NET Core 6 實戰守則》</p></div><div class="card"><h3>企業服務</h3><p>為多家公司擔任內訓講師與企業顧問</p></div></div></div></div>'});
 K('why',K0,'你是不是也這樣？',['`期末報告_最終版.docx`','`期末報告_最終版_真的最終版.docx`','`期末報告_最終版_真的最終版_v3.docx`'],'版本控制就是為了終結這一串檔名');
 K('pain',K0,'沒有版本控制的四個痛',['不知道哪份最新','不知道誰改了什麼','改壞了回不去','兩人同時改要手動合']);
@@ -330,7 +370,122 @@ T('b3',KE,'附錄 B｜出錯怎麼救（3/4）',['看到的狀況','怎麼救'],
 T('b4',KE,'附錄 B｜出錯怎麼救（4/4）',['看到的狀況','怎麼救'],[['push 了錯誤的內容','`git revert 編號` 後 `git push`，不要用 `--force`'],['不小心 commit 了密碼並 push','立刻到該服務撤銷並更換密碼；刪檔不夠，歷史裡還在'],['`git status` 一直看到 `.DS_Store`','加到 `.gitignore`']]);
 K('qa',KE,'Q&A',['謝謝聆聽','手冊附錄：指令速查表、出錯怎麼救']);
 
-/* ===== 渲染 ===== */
+/* ===== 圖示化 ===== */
+var IC={
+ computer:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+ cloud:'<path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 .5 9z"/>',
+ terminal:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3M12 15h6"/>',
+ gear:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+ box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v9"/>',
+ refresh:'<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 9l6 6M15 9l-6 6"/>',
+ branch:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11a6 6 0 0 1-6 4H6"/>',
+ pr:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17V9a2 2 0 0 0-2-2h-3M15 4l-3 3 3 3"/>',
+ people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 15c3 0 5 2 5 5"/>',
+ code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+ win:'<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/>',
+ laptop:'<rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+ unbox:'<path d="M12 13V3M8 7l4-4 4 4M4 15v5h16v-5"/>',
+ undo:'<path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/>',
+ folder:'<path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>'
+};
+function ic(n,c){return '<svg viewBox="0 0 24 24" fill="none" stroke="'+(c||'#d9480f')+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'}
+function ti(n,c){return '<span class="ico">'+ic(n,c)+'</span>'}
+function G(id){return slides.filter(function(s){return s.id===id})[0]}
+function side(id,svg){var s=G(id);s.html=s.html.replace('<div class="body">','<div class="body"><div class="split2"><div class="col">').replace(/<\/div><\/div>$/,'</div><div class="vis">'+svg+'</div></div></div></div>')}
+function below(id,h,wide){var s=G(id);s.html=s.html.replace(/<\/div><\/div>$/,'<div class="vis'+(wide?' wide':'')+'">'+h+'</div></div></div>')}
+function setBody(id,h){var s=G(id);s.html=s.html.replace(/<div class="body">[\s\S]*$/,'<div class="body">'+h+'</div></div>')}
+function rep(id,a,b){var s=G(id);if(s.html.indexOf(a)<0)console.warn('rep miss',id,a);s.html=s.html.split(a).join(b)}
+function stIc(id,n){var s=G(id);s.html=s.html.replace('<div class="hd">','<div class="stIc">'+ic(n)+'</div><div class="hd">')}
+function node(t,sm,icon,cl){return '<div class="fn'+(cl?' '+cl:'')+'">'+(icon?ti(icon,cl==='g'?'#23724a':cl==='b'?'#1a5fb4':'#d9480f'):'')+t+(sm?'<small>'+sm+'</small>':'')+'</div>'}
+function arr(t,back){return '<div class="fa'+(back?' back':'')+'">'+(t?'<span>'+t+'</span>':'')+'</div>'}
+var TX='font-family="PingFang TC,Noto Sans TC,sans-serif"';
+function circ(x,y,c,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||11)+'" fill="'+c+'" stroke="#fffdf9" stroke-width="3"/>'}
+function txt(x,y,t,c,sz,a){return '<text x="'+x+'" y="'+y+'" '+TX+' font-size="'+(sz||15)+'" fill="'+(c||'#2b2420')+'" text-anchor="'+(a||'middle')+'" font-weight="700">'+t+'</text>'}
+var CA='#d9480f',CB='#1a5fb4',CR='#c62828',CG='#23724a';
+
+/* 站別圖示 */
+[['t1-intro','terminal'],['t2-pre','gear'],['t3-diff','cloud'],['t4-box','box'],['t5-remote','refresh'],['t6-why','code'],['t7-ignore','shield'],['t8-intro','branch'],['t9-intro','pr'],['t10-a','people']].forEach(function(p){stIc(p[0],p[1])});
+
+/* 打開終端機 */
+rep('t1-open','<h3>Windows</h3>','<h3>'+ti('win')+'Windows</h3>');
+rep('t1-open','<h3>macOS</h3>','<h3>'+ti('laptop')+'macOS</h3>');
+rep('t1-open','<h3>VS Code</h3>','<h3>'+ti('code')+'VS Code</h3>');
+
+/* Git vs GitHub */
+rep('t3-diff','<h3>Git</h3>','<h3>'+ti('computer')+'Git</h3>');
+rep('t3-diff','<h3>GitHub</h3>','<h3>'+ti('cloud')+'GitHub</h3>');
+
+/* 本機與遠端 */
+side('t3-remote','<svg viewBox="0 0 480 280" role="img" aria-label="本機與遠端，push 往上傳，pull 往下拿">'
+ +'<g transform="translate(10 20) scale(7)" fill="none" stroke="'+CA+'" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">'+IC.computer+'</g>'
+ +'<g transform="translate(300 15) scale(7.5)" fill="none" stroke="'+CB+'" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">'+IC.cloud+'</g>'
+ +txt(94,225,'本機',CA,24)+txt(94,253,'你的電腦',"#6f6259",16)
+ +txt(386,225,'遠端 origin',CB,24)+txt(386,253,'GitHub',"#6f6259",16)
+ +'<path d="M190 90h90" stroke="'+CA+'" stroke-width="5" stroke-linecap="round"/><path d="M268 78l14 12-14 12" fill="none" stroke="'+CA+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+ +txt(235,72,'push',CA,22)
+ +'<path d="M290 140h-90" stroke="'+CG+'" stroke-width="5" stroke-linecap="round"/><path d="M212 128l-14 12 14 12" fill="none" stroke="'+CG+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+ +txt(245,178,'pull',CG,22)+'</svg>');
+
+/* 寄包裹 */
+below('t4-box','<div class="flw">'+node('工作區','桌上正在改的','folder')+arr('git add')+node('暫存區','放進箱子','box','b')+arr('git commit')+node('commit','封箱貼標籤','tag','g')+'</div>');
+
+/* 檔案字母 */
+setBody('t4-letter','<div class="badges"><div class="bd"><b style="background:#2e9e5b">U</b><span>Untracked</span><small>新檔案，Git 還沒追蹤</small></div><div class="bd"><b style="background:#c26a00">M</b><span>Modified</span><small>已修改</small></div><div class="bd"><b style="background:#1a5fb4">A</b><span>Added</span><small>已加入暫存區</small></div></div>');
+
+/* 四個位置 */
+below('t6-why','<div class="flw">'+node('工作區','你改檔案','folder')+arr('git add')+node('暫存區','準備 commit','box','b')+arr('git commit')+node('本機 repo','歷史紀錄','tag','g')+arr('git push')+node('GitHub','遠端 origin','cloud')+'</div>');
+
+/* git status 顏色 */
+rep('t6-status','<td>紅</td>','<td><span class="dot r"></span>紅</td>');
+rep('t6-status','<td>綠</td>','<td><span class="dot g"></span>綠</td>');
+
+/* 兩種開始方式 */
+setBody('t6-two','<div class="flr" style="gap:calc(var(--u)*1.6)"><div class="lb">GitHub 先建：全新專案</div><div class="flw">'+node('建 repo','GitHub')+arr('')+node('git clone','下載到電腦',null,'b')+'</div><div class="lb">本機先建：電腦裡已有資料夾</div><div class="flw">'+node('git init','')+arr('')+node('commit','',null,'g')+arr('')+node('建空 repo','GitHub')+arr('')+node('remote add','')+arr('')+node('push -u','',null,'b')+'</div></div>');
+
+/* 三種後悔藥 */
+rep('t7-undo','<td>改壞了，還沒暫存</td>','<td>'+ti('trash')+'改壞了，還沒暫存</td>');
+rep('t7-undo','<td>已暫存，想拿出來</td>','<td>'+ti('unbox')+'已暫存，想拿出來</td>');
+rep('t7-undo','<td>已 commit 並 push</td>','<td>'+ti('undo')+'已 commit 並 push</td>');
+
+/* revert 時間軸 */
+below('t7-v2','<svg viewBox="0 0 640 110" role="img" aria-label="revert 在歷史後面新增一個反向 commit">'
+ +'<path d="M40 50H470" stroke="#bda893" stroke-width="4"/>'
+ +'<path d="M470 50H560" stroke="'+CR+'" stroke-width="4" stroke-dasharray="8 6"/>'
+ +circ(70,50,CA)+circ(200,50,CA)+circ(330,50,CA)+circ(470,50,CR,13)
+ +txt(70,92,'建立',"#2b2420",15)+txt(200,92,'加預算',"#2b2420",15)+txt(330,92,'改目的地',"#2b2420",15)+txt(470,92,'Revert 改目的地',CR,15)
+ +txt(560,30,'歷史完整保留',CG,15)+'</svg>',true);
+
+/* 分支圖 */
+function dots(a){return a.map(function(d){return circ(d[0],d[1],d[2])}).join('')}
+side('t8-intro','<svg viewBox="0 0 520 240" role="img" aria-label="main 主線，day3 分出去再合併回來">'
+ +'<path d="M40 70H480" stroke="'+CA+'" stroke-width="5"/>'
+ +'<path d="M150 70C170 170 200 170 230 170H340C380 170 400 150 440 70" fill="none" stroke="'+CB+'" stroke-width="5"/>'
+ +dots([[40,70,CA],[150,70,CA],[440,70,CA],[230,170,CB],[340,170,CB]])
+ +txt(40,40,'main',CA,20,'start')+txt(230,215,'day3',CB,20)+txt(340,215,'分支上的 commit',CB,17)
+ +txt(150,42,'分出去',"#6f6259",17)+txt(440,42,'合併',"#6f6259",17)+'</svg>');
+below('t8-m2','<svg viewBox="0 -24 640 124" role="img" aria-label="Fast-forward：main 直接往前移到 day3">'
+ +'<path d="M40 40H600" stroke="#bda893" stroke-width="4"/>'
+ +dots([[70,40,CA],[170,40,CA],[270,40,CA],[390,40,CB],[490,40,CB]])
+ +txt(270,80,'main（合併前）',CA,15)+txt(490,80,'day3 ＝ 合併後 main',CB,15)
+ +'<path d="M290 22C340 2 420 2 470 22" fill="none" stroke="'+CG+'" stroke-width="3"/><path d="M458 14l12 8-14 5" fill="none" stroke="'+CG+'" stroke-width="3"/>'
+ +txt(380,-6,'往前移',CG,16)+'</svg>',true);
+below('t8-mark','<svg viewBox="0 0 640 120" role="img" aria-label="兩個分支改同一處，合併時衝突">'
+ +'<path d="M60 60H150M150 60L260 25H430M150 60L260 95H430M430 25L520 60M430 95L520 60" fill="none" stroke="#bda893" stroke-width="4"/>'
+ +dots([[60,60,CA],[150,60,CA],[260,25,CB],[260,95,CA],[430,25,CB],[430,95,CA]])
+ +circ(520,60,CR,16)+txt(520,67,'⚡',"#fff",18)
+ +txt(345,18,'hotel：海景民宿',CB,14)+txt(345,118,'main：市區飯店',CA,14)+txt(580,100,'衝突',CR,16)+'</svg>',true);
+
+/* 標準流程 */
+setBody('t9-flow','<div class="flr" style="gap:calc(var(--u)*2.4)"><div class="flw">'+node('1 開分支','git switch -c','branch')+arr('')+node('2 commit','','tag')+arr('')+node('3 push 分支','','refresh')+arr('')+node('4 開 PR','GitHub','pr','b')+'</div><div class="flw">'+node('5 review','留言、修改','people','b')+arr('')+node('6 合併','Merge','pr','g')+arr('')+node('7 刪分支','Delete branch','trash')+arr('')+node('8 pull','切回 main','cloud','g')+'</div></div>');
+
+/* 路線圖 */
+(function(){var R=[['終端機生存技能','用打字操作資料夾'],['環境確認','Git、VS Code、GitHub'],['建 repo 並下載','GitHub 與電腦各一份'],['第一次推上 GitHub','修改、commit、push'],['日常循環','網頁修改、pull、看歷史'],['改用指令','指令操作、git init'],['.gitignore 與復原','忽略檔案、三種後悔藥'],['分支、合併與衝突','開分支、合併、解衝突'],['Pull Request','開 PR、review、合併'],['雙人協作（加碼）','互相發 PR']];
+ setBody('route','<div class="rtw">'+R.map(function(r,i){return '<div class="rc"><div class="rn">'+(i+1)+'</div><div class="rtt">'+r[0]+'</div><div class="rd">'+r[1]+'</div></div>'}).join('')+'</div>')})();
+
+
 var N=slides.length;
 var stage=document.getElementById('stage');
 var els=slides.map(function(s,i){var e=document.createElement('section');e.className='slide'+(s.cls?' '+s.cls:'');e.id='s-'+s.id;e.setAttribute('aria-label',(i+1)+'. '+s.t);e.dataset.i=i;e.innerHTML=s.html.replace(/<\/div>$/,'<div class="pg">'+(i+1)+' / '+N+'</div></div>');stage.appendChild(e);return e});
